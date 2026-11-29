@@ -1,0 +1,270 @@
+{
+  "project": "CRAZY RUNNING EVENTS - PA3",
+  "phase": "despues",
+  "generatedAt": "2026-11-29T02:38:41.233Z",
+  "database": "crazy_running_pa3",
+  "repetitions": 5,
+  "documents": 100000,
+  "measurements": [
+    {
+      "id": "Q01",
+      "name": "Busqueda por huella del DNI",
+      "collection": "lab_inscripciones",
+      "repetitions": 5,
+      "medianMs": 1.381,
+      "minMs": 1.23,
+      "maxMs": 1.495,
+      "samplesMs": [
+        1.23,
+        1.495,
+        1.399,
+        1.381,
+        1.258
+      ],
+      "engineTimeMs": 0,
+      "docsExamined": 1,
+      "keysExamined": 1,
+      "engineReturned": 1,
+      "plan": "PROJECTION_SIMPLE -> FETCH -> IXSCAN",
+      "databaseRows": 1,
+      "usefulRows": 1,
+      "jsonBytes": 152,
+      "resultHash": "1abc14c8ca5bbeb7126ca3c70d02b5a6f39f6dbf5c3b63f49898e22a401ede0a"
+    },
+    {
+      "id": "Q02",
+      "name": "Participantes por evento y categoria",
+      "collection": "lab_inscripciones",
+      "repetitions": 5,
+      "medianMs": 33.219,
+      "minMs": 30.855,
+      "maxMs": 70.473,
+      "samplesMs": [
+        31.499,
+        40.158,
+        70.473,
+        33.219,
+        30.855
+      ],
+      "engineTimeMs": 6,
+      "docsExamined": 3334,
+      "keysExamined": 3334,
+      "engineReturned": 3334,
+      "plan": "PROJECTION_SIMPLE -> FETCH -> IXSCAN",
+      "databaseRows": 3334,
+      "usefulRows": 3334,
+      "jsonBytes": 492130,
+      "resultHash": "a27a77af4f0fff879d078ad17dc91a5f1b2836013e4ee583065f39a4e36a986a"
+    },
+    {
+      "id": "Q03",
+      "name": "Ultimas 50 inscripciones de un evento",
+      "collection": "lab_inscripciones",
+      "repetitions": 5,
+      "medianMs": 1.967,
+      "minMs": 1.173,
+      "maxMs": 2.318,
+      "samplesMs": [
+        1.749,
+        2.062,
+        2.318,
+        1.967,
+        1.173
+      ],
+      "engineTimeMs": 0,
+      "docsExamined": 50,
+      "keysExamined": 50,
+      "engineReturned": 50,
+      "plan": "LIMIT -> PROJECTION_SIMPLE -> FETCH -> IXSCAN",
+      "databaseRows": 50,
+      "usefulRows": 50,
+      "jsonBytes": 7523,
+      "resultHash": "41f08af0bad68b3a64c8becbcfef302184dcf10777b397ea0f50ea9240000ed9"
+    },
+    {
+      "id": "Q04",
+      "name": "Resultado por evento y dorsal",
+      "collection": "lab_resultados",
+      "repetitions": 5,
+      "medianMs": 1.016,
+      "minMs": 0.985,
+      "maxMs": 1.744,
+      "samplesMs": [
+        0.985,
+        1.016,
+        1.277,
+        0.993,
+        1.744
+      ],
+      "engineTimeMs": 0,
+      "docsExamined": 1,
+      "keysExamined": 1,
+      "engineReturned": 1,
+      "plan": "PROJECTION_SIMPLE -> FETCH -> IXSCAN",
+      "databaseRows": 1,
+      "usefulRows": 1,
+      "jsonBytes": 139,
+      "resultHash": "9bb2458362e28bde5001fd191debde6f0189a1117f50a3ffc392834fb2cf6e31"
+    },
+    {
+      "id": "Q05",
+      "name": "Los 50 corredores mas rapidos",
+      "collection": "lab_resultados",
+      "repetitions": 5,
+      "medianMs": 1.28,
+      "minMs": 1.075,
+      "maxMs": 2.389,
+      "samplesMs": [
+        1.998,
+        2.389,
+        1.075,
+        1.28,
+        1.274
+      ],
+      "engineTimeMs": 0,
+      "docsExamined": 50,
+      "keysExamined": 50,
+      "engineReturned": 50,
+      "plan": "LIMIT -> PROJECTION_SIMPLE -> FETCH -> IXSCAN",
+      "databaseRows": 50,
+      "usefulRows": 50,
+      "jsonBytes": 7034,
+      "resultHash": "c20fa2d38b781ff52b66323789ac55691324aaef9cb0a8ea94ad0d120c0c057d"
+    },
+    {
+      "id": "Q06",
+      "name": "Estadisticas por categoria",
+      "collection": "lab_inscripciones",
+      "repetitions": 5,
+      "medianMs": 6.269,
+      "minMs": 4.574,
+      "maxMs": 7.793,
+      "samplesMs": [
+        4.715,
+        7.793,
+        7.228,
+        6.269,
+        4.574
+      ],
+      "engineTimeMs": 4,
+      "docsExamined": 0,
+      "keysExamined": 10000,
+      "engineReturned": 3,
+      "plan": "GROUP -> PROJECTION_COVERED -> IXSCAN",
+      "databaseRows": 3,
+      "usefulRows": 3,
+      "jsonBytes": 97,
+      "resultHash": "89ba2960775db279964c332232a12bdef857fcf20914e42747c74b283787b17b"
+    },
+    {
+      "id": "Q07",
+      "name": "Primera pagina de participantes",
+      "collection": "lab_inscripciones",
+      "repetitions": 5,
+      "medianMs": 1.67,
+      "minMs": 1.568,
+      "maxMs": 2.41,
+      "samplesMs": [
+        1.632,
+        1.568,
+        2.213,
+        1.67,
+        2.41
+      ],
+      "engineTimeMs": 0,
+      "docsExamined": 50,
+      "keysExamined": 50,
+      "engineReturned": 50,
+      "plan": "LIMIT -> PROJECTION_SIMPLE -> FETCH -> IXSCAN",
+      "databaseRows": 50,
+      "usefulRows": 50,
+      "jsonBytes": 7401,
+      "resultHash": "a00a522987b635a59fc05e184bdc2c708c4ab2d6b1901de87c9bb7eb19b7b376"
+    }
+  ],
+  "storage": [
+    {
+      "collection": "lab_inscripciones",
+      "documents": 60000,
+      "logicalMiB": 15.047,
+      "storageMiB": 6.207,
+      "indexesMiB": 10.641,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "fingerprint": 1
+          },
+          "name": "idx_fingerprint",
+          "unique": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "event": 1,
+            "category": 1,
+            "id": 1
+          },
+          "name": "idx_event_category_id"
+        },
+        {
+          "v": 2,
+          "key": {
+            "event": 1,
+            "createdAt": -1,
+            "id": -1
+          },
+          "name": "idx_event_created_id"
+        },
+        {
+          "v": 2,
+          "key": {
+            "createdAt": -1,
+            "id": -1
+          },
+          "name": "idx_created_id"
+        }
+      ]
+    },
+    {
+      "collection": "lab_resultados",
+      "documents": 40000,
+      "logicalMiB": 7.1,
+      "storageMiB": 1.797,
+      "indexesMiB": 1.621,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "event": 1,
+            "bib": 1
+          },
+          "name": "idx_event_bib"
+        },
+        {
+          "v": 2,
+          "key": {
+            "event": 1,
+            "timeSeconds": 1,
+            "bib": 1
+          },
+          "name": "idx_event_time_bib"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "explainVersion": "2",
+  "stages": [
+    {
+      "$cursor": {
+        "queryPlanner": {
+          "namespace": "crazy_running_pa3.lab_inscripciones",
+          "parsedQuery": {
+            "event": {
+              "$eq": "desafio-misti"
+            }
+          },
+          "indexFilterSet": false,
+          "queryHash": "DFDCAC6A",
+          "planCacheShapeHash": "DFDCAC6A",
+          "planCacheKey": "3E8847C2",
+          "optimizationTimeMillis": 0,
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "prunedSimilarIndexes": false,
+          "winningPlan": {
+            "isCached": false,
+            "queryPlan": {
+              "stage": "GROUP",
+              "planNodeId": 3,
+              "inputStage": {
+                "stage": "COLLSCAN",
+                "planNodeId": 1,
+                "filter": {
+                  "event": {
+                    "$eq": "desafio-misti"
+                  }
+                },
+                "direction": "forward"
+              }
+            },
+            "slotBasedPlan": {
+              "slots": "$$RESULT=s9 env: {  }",
+              "stages": "[3] project [s9 = newObj(\"_id\", s6, \"total\", s8)] \n[3] project [s8 = (convert ( s7, int32) ?: s7)] \n[3] group [s6] [s7 = count()] spillSlots[s5] mergingExprs[sum(s5)] \n[3] project [s6 = (s1 ?: null)] \n[1] filter {traverseF(s2, lambda(l2.0) { ((move(l2.0) == \"desafio-misti\") ?: false) }, false)} \n[1] scan s3 s4 none none none none none none lowPriority [s1 = category, s2 = event] @\"5ef98b27-67c8-4ed8-8c0e-3d55e8d9a020\" true false "
+            }
+          },
+          "rejectedPlans": []
+        },
+        "executionStats": {
+          "executionSuccess": true,
+          "nReturned": 3,
+          "executionTimeMillis": 27,
+          "totalKeysExamined": 0,
+          "totalDocsExamined": 60000,
+          "executionStages": {
+            "stage": "project",
+            "planNodeId": 3,
+            "nReturned": 3,
+            "executionTimeMillisEstimate": 24,
+            "opens": 1,
+            "closes": 1,
+            "saveState": 2,
+            "restoreState": 2,
+            "isEOF": 1,
+            "projections": {
+              "9": "newObj(\"_id\", s6, \"total\", s8) "
+            },
+            "inputStage": {
+              "stage": "project",
+              "planNodeId": 3,
+              "nReturned": 3,
+              "executionTimeMillisEstimate": 24,
+              "opens": 1,
+              "closes": 1,
+              "saveState": 2,
+              "restoreState": 2,
+              "isEOF": 1,
+              "projections": {
+                "8": "(convert ( s7, int32) ?: s7) "
+              },
+              "inputStage": {
+                "stage": "group",
+                "planNodeId": 3,
+                "nReturned": 3,
+                "executionTimeMillisEstimate": 24,
+                "opens": 1,
+                "closes": 1,
+                "saveState": 2,
+                "restoreState": 2,
+                "isEOF": 1,
+                "groupBySlots": [
+                  6
+                ],
+                "expressions": {
+                  "7": "count() ",
+                  "initExprs": {
+                    "7": null
+                  }
+                },
+                "mergingExprs": {
+                  "5": "sum(s5) "
+                },
+                "usedDisk": false,
+                "spills": 0,
+                "spilledBytes": 0,
+                "spilledRecords": 0,
+                "spilledDataStorageSize": 0,
+                "inputStage": {
+                  "stage": "project",
+                  "planNodeId": 3,
+                  "nReturned": 10000,
+                  "executionTimeMillisEstimate": 24,
+                  "opens": 1,
+                  "closes": 1,
+                  "saveState": 2,
+                  "restoreState": 2,
+                  "isEOF": 1,
+                  "projections": {
+                    "6": "(s1 ?: null) "
+                  },
+                  "inputStage": {
+                    "stage": "filter",
+                    "planNodeId": 1,
+                    "nReturned": 10000,
+                    "executionTimeMillisEstimate": 24,
+                    "opens": 1,
+                    "closes": 1,
+                    "saveState": 2,
+                    "restoreState": 2,
+                    "isEOF": 1,
+                    "numTested": 60000,
+                    "filter": "traverseF(s2, lambda(l2.0) { ((move(l2.0) == \"desafio-misti\") ?: false) }, false) ",
+                    "inputStage": {
+                      "stage": "scan",
+                      "planNodeId": 1,
+                      "nReturned": 60000,
+                      "executionTimeMillisEstimate": 24,
+                      "opens": 1,
+                      "closes": 1,
+                      "saveState": 2,
+                      "restoreState": 2,
+                      "isEOF": 1,
+                      "numReads": 60000,
+                      "recordSlot": 3,
+                      "recordIdSlot": 4,
+                      "scanFieldNames": [
+                        "category",
+                        "event"
+                      ],
+                      "scanFieldSlots": [
+                        1,
+                        2
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nReturned": 3,
+      "executionTimeMillisEstimate": 24
+    },
+    {
+      "$sort": {
+        "sortKey": {
+          "_id": 1
+        }
+      },
+      "totalDataSizeSortedBytesEstimate": 759,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledDataStorageSize": 0,
+      "nReturned": 3,
+      "executionTimeMillisEstimate": 24
+    }
+  ],
+  "queryShapeHash": "37965F5155D07825F87F2694B218CB0BB74399EAE11E607FFF8474B2861E5DCC",
+  "serverInfo": {
+    "host": "b653977c2d0c",
+    "port": 27017,
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "command": {
+    "aggregate": "lab_inscripciones",
+    "pipeline": [
+      {
+        "$match": {
+          "event": "desafio-misti"
+        }
+      },
+      {
+        "$group": {
+          "_id": "$category",
+          "total": {
+            "$sum": 1
+          }
+        }
+      },
+      {
+        "$sort": {
+          "_id": 1
+        }
+      }
+    ],
+    "cursor": {},
+    "$db": "crazy_running_pa3"
+  },
+  "ok": 1
+}

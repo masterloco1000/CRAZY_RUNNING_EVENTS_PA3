@@ -1,0 +1,265 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "crazy_running_pa3.lab_inscripciones",
+    "parsedQuery": {
+      "$and": [
+        {
+          "category": {
+            "$eq": "Libre"
+          }
+        },
+        {
+          "event": {
+            "$eq": "desafio-misti"
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "FEB57743",
+    "planCacheShapeHash": "FEB57743",
+    "planCacheKey": "0723A63B",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": true,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0,
+        "id": 1,
+        "event": 1,
+        "firstName": 1,
+        "lastName": 1,
+        "category": 1,
+        "createdAt": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "event": 1,
+            "category": 1,
+            "id": 1
+          },
+          "indexName": "idx_event_category_id",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "event": [],
+            "category": [],
+            "id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "event": [
+              "[\"desafio-misti\", \"desafio-misti\"]"
+            ],
+            "category": [
+              "[\"Libre\", \"Libre\"]"
+            ],
+            "id": [
+              "[MinKey, MaxKey]"
+            ]
+          }
+        }
+      }
+    },
+    "rejectedPlans": [
+      {
+        "isCached": false,
+        "stage": "SORT",
+        "sortPattern": {
+          "id": 1
+        },
+        "memLimit": 104857600,
+        "type": "simple",
+        "inputStage": {
+          "stage": "PROJECTION_SIMPLE",
+          "transformBy": {
+            "_id": 0,
+            "id": 1,
+            "event": 1,
+            "firstName": 1,
+            "lastName": 1,
+            "category": 1,
+            "createdAt": 1
+          },
+          "inputStage": {
+            "stage": "FETCH",
+            "filter": {
+              "category": {
+                "$eq": "Libre"
+              }
+            },
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "event": 1,
+                "createdAt": -1,
+                "id": -1
+              },
+              "indexName": "idx_event_created_id",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "event": [],
+                "createdAt": [],
+                "id": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "event": [
+                  "[\"desafio-misti\", \"desafio-misti\"]"
+                ],
+                "createdAt": [
+                  "[MaxKey, MinKey]"
+                ],
+                "id": [
+                  "[MaxKey, MinKey]"
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 3334,
+    "executionTimeMillis": 6,
+    "totalKeysExamined": 3334,
+    "totalDocsExamined": 3334,
+    "executionStages": {
+      "isCached": true,
+      "stage": "PROJECTION_SIMPLE",
+      "nReturned": 3334,
+      "executionTimeMillisEstimate": 2,
+      "works": 3335,
+      "advanced": 3334,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": 0,
+        "id": 1,
+        "event": 1,
+        "firstName": 1,
+        "lastName": 1,
+        "category": 1,
+        "createdAt": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "nReturned": 3334,
+        "executionTimeMillisEstimate": 2,
+        "works": 3335,
+        "advanced": 3334,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "docsExamined": 3334,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 3334,
+          "executionTimeMillisEstimate": 0,
+          "works": 3335,
+          "advanced": 3334,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "keyPattern": {
+            "event": 1,
+            "category": 1,
+            "id": 1
+          },
+          "indexName": "idx_event_category_id",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "event": [],
+            "category": [],
+            "id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "event": [
+              "[\"desafio-misti\", \"desafio-misti\"]"
+            ],
+            "category": [
+              "[\"Libre\", \"Libre\"]"
+            ],
+            "id": [
+              "[MinKey, MaxKey]"
+            ]
+          },
+          "keysExamined": 3334,
+          "seeks": 1,
+          "dupsTested": 0,
+          "dupsDropped": 0
+        }
+      }
+    }
+  },
+  "queryShapeHash": "0FC2C9DCB030D29F585FF62817F730B446859B311615EB37FB35CB2BEED689B3",
+  "command": {
+    "find": "lab_inscripciones",
+    "filter": {
+      "event": "desafio-misti",
+      "category": "Libre"
+    },
+    "projection": {
+      "_id": 0,
+      "id": 1,
+      "event": 1,
+      "firstName": 1,
+      "lastName": 1,
+      "category": 1,
+      "createdAt": 1
+    },
+    "sort": {
+      "id": 1
+    },
+    "$db": "crazy_running_pa3"
+  },
+  "serverInfo": {
+    "host": "b653977c2d0c",
+    "port": 27017,
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1
+}

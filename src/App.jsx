@@ -5,6 +5,7 @@ import {
   SlidersHorizontal, Timer, Users, X,
 } from 'lucide-react';
 import EventCard from './components/EventCard.jsx';
+import ParticipantsAdmin from './components/ParticipantsAdmin.jsx';
 import { formatDate } from './data/events.js';
 
 async function requestJson(url, options) {
@@ -78,8 +79,7 @@ function AppContent({ events }) {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [search, setSearch] = useState('');
   const [dist, setDist] = useState('Todas');
-  const [registrationList, setRegistrationList] = useState({ status: 'loading', items: [] });
-  const [refresh, setRefresh] = useState(0);
+
   const [form, setForm] = useState(emptyForm);
   const [formError, setFormError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -91,25 +91,6 @@ function AppContent({ events }) {
   const [resultsSearch, setResultsSearch] = useState('');
   const [contact, setContact] = useState({ name: '', email: '', message: '' });
   const [contactNotice, setContactNotice] = useState('');
-
-  useEffect(() => {
-    if (page !== 'participants') return;
-    const controller = new AbortController();
-    setRegistrationList({ status: 'loading', items: [] });
-
-    async function loadRegistrations() {
-      try {
-        const items = await requestJson('/api/inscripciones', { signal: controller.signal });
-        if (!Array.isArray(items)) throw new Error('Respuesta inválida de la API.');
-        if (!controller.signal.aborted) setRegistrationList({ status: 'ready', items });
-      } catch {
-        if (!controller.signal.aborted) setRegistrationList({ status: 'error', items: [] });
-      }
-    }
-
-    loadRegistrations();
-    return () => controller.abort();
-  }, [page, refresh]);
 
   useEffect(() => {
     if (page !== 'results') return;
@@ -435,41 +416,19 @@ function AppContent({ events }) {
 
         {page === 'participants' && (
           <section className="section container page-section">
-            <PageTitle kicker="REGISTROS DEL SERVIDOR" title="PARTICIPANTES." subtitle="Consulta los registros ficticios que devuelve la API. No son inscripciones oficiales." />
-            <div className="data-panel">
-              <div className="panel-head">
-                <div>
-                  <h2>Registros de demostración</h2>
-                  {registrationList.status === 'ready' && <p>{registrationList.items.length} registro(s) en el servidor</p>}
-                </div>
-                <button className="btn btn-outline btn-small" onClick={() => go('register')}>Nuevo registro <ArrowUpRight size={15} /></button>
-              </div>
-              {registrationList.status === 'loading' && <p className="empty-inline" role="status">Cargando participantes…</p>}
-              {registrationList.status === 'error' && (
-                <div className="empty-inline">
-                  <p role="alert">No pudimos consultar las inscripciones.</p>
-                  <button type="button" className="btn btn-outline" onClick={() => setRefresh(value => value + 1)}>Reintentar</button>
-                </div>
-              )}
-              {registrationList.status === 'ready' && (registrationList.items.length ? (
-                <div className="table-scroll">
-                  <table>
-                    <thead><tr><th scope="col">Código</th><th scope="col">Participante</th><th scope="col">Evento</th><th scope="col">Categoría</th></tr></thead>
-                    <tbody>
-                      {registrationList.items.map(entry => (
-                        <tr key={entry.id}>
-                          <td>{entry.id}</td><td>{entry.firstName} {entry.lastName}</td>
-                          <td>{events.find(event => event.id === entry.event)?.name || entry.event}</td>
-                          <td>{entry.category}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              ) : (
-                <p className="empty-inline">Todavía no hay registros. Puedes crear uno desde Inscripciones.</p>
-              ))}
-            </div>
+            <PageTitle
+              kicker="GESTIÓN DE INSCRIPCIONES"
+              title="PARTICIPANTES."
+              subtitle="Administra los registros ficticios almacenados en MongoDB."
+            />
+
+            <ParticipantsAdmin
+              events={events}
+
+              onNew={() => go('register')}
+
+              requestJson={requestJson}
+            />
           </section>
         )}
 
@@ -553,7 +512,7 @@ function AppContent({ events }) {
               </form>
               <aside className="aside-card">
                 <span className="eyebrow">PROYECTO UNIVERSITARIO</span><h3>HABLEMOS DE RUNNING.</h3>
-                <p>Una interfaz desarrollada como parte del Producto Académico 2 de Programación Web.</p>
+                <p>Una interfaz desarrollada como parte del Producto Académico 3 de Programación Web.</p>
                 <div className="aside-benefits">
                   <span><Activity size={17} /> React + JavaScript</span>
                   <span><ShieldCheck size={17} /> HTML semántico</span>

@@ -1,0 +1,96 @@
+====================================
+CRAZY RUNNING EVENTS - PA3
+BENCHMARK MONGODB
+FASE: DESPUES
+====================================
+Base de datos: crazy_running_pa3
+Documentos experimentales: 100000
+Repeticiones por consulta: 5
+
+Q01 Busqueda por huella del DNI
+Plan: PROJECTION_SIMPLE -> FETCH -> IXSCAN
+Mediana (ms): 1.318
+Motor (ms): 0
+Documentos examinados: 1
+Claves examinadas: 1
+Filas obtenidas: 1
+Filas utiles: 1
+Tamano JSON (bytes): 152
+
+Q02 Participantes por evento y categoria
+Plan: PROJECTION_SIMPLE -> FETCH -> IXSCAN
+Mediana (ms): 34.093
+Motor (ms): 6
+Documentos examinados: 3334
+Claves examinadas: 3334
+Filas obtenidas: 3334
+Filas utiles: 3334
+Tamano JSON (bytes): 492130
+
+Q03 Ultimas 50 inscripciones de un evento
+Plan: LIMIT -> PROJECTION_SIMPLE -> FETCH -> IXSCAN
+Mediana (ms): 1.742
+Motor (ms): 0
+Documentos examinados: 50
+Claves examinadas: 50
+Filas obtenidas: 50
+Filas utiles: 50
+Tamano JSON (bytes): 7523
+
+Q04 Resultado por evento y dorsal
+Plan: PROJECTION_SIMPLE -> FETCH -> IXSCAN
+Mediana (ms): 0.977
+Motor (ms): 0
+Documentos examinados: 1
+Claves examinadas: 1
+Filas obtenidas: 1
+Filas utiles: 1
+Tamano JSON (bytes): 139
+
+Q05 Los 50 corredores mas rapidos
+Plan: LIMIT -> PROJECTION_SIMPLE -> FETCH -> IXSCAN
+Mediana (ms): 2.204
+Motor (ms): 0
+Documentos examinados: 50
+Claves examinadas: 50
+Filas obtenidas: 50
+Filas utiles: 50
+Tamano JSON (bytes): 7034
+
+Q06 Estadisticas por categoria
+Plan: GROUP -> PROJECTION_COVERED -> IXSCAN
+Mediana (ms): 4.632
+Motor (ms): 8
+Documentos examinados: 0
+Claves examinadas: 10000
+Filas obtenidas: 3
+Filas utiles: 3
+Tamano JSON (bytes): 97
+
+Q07 Primera pagina de participantes
+Plan: LIMIT -> PROJECTION_SIMPLE -> FETCH -> IXSCAN
+Mediana (ms): 1.84
+Motor (ms): 0
+Documentos examinados: 50
+Claves examinadas: 50
+Filas obtenidas: 50
+Filas utiles: 50
+Tamano JSON (bytes): 7401
+
+====================================
+RESUMEN DE RENDIMIENTO
+====================================
+┌─────────┬───────┬────────────┬──────────┬─────────────────┬────────┬──────────┬──────────────┬────────────┬─────────────────────────────────────────────────┐
+│ (index) │ ID    │ Mediana_ms │ Motor_ms │ Docs_examinados │ Claves │ Filas_BD │ Filas_utiles │ JSON_bytes │ Plan                                            │
+├─────────┼───────┼────────────┼──────────┼─────────────────┼────────┼──────────┼──────────────┼────────────┼─────────────────────────────────────────────────┤
+│ 0       │ 'Q01' │ 1.318      │ 0        │ 1               │ 1      │ 1        │ 1            │ 152        │ 'PROJECTION_SIMPLE -> FETCH -> IXSCAN'          │
+│ 1       │ 'Q02' │ 34.093     │ 6        │ 3334            │ 3334   │ 3334     │ 3334         │ 492130     │ 'PROJECTION_SIMPLE -> FETCH -> IXSCAN'          │
+│ 2       │ 'Q03' │ 1.742      │ 0        │ 50              │ 50     │ 50       │ 50           │ 7523       │ 'LIMIT -> PROJECTION_SIMPLE -> FETCH -> IXSCAN' │
+│ 3       │ 'Q04' │ 0.977      │ 0        │ 1               │ 1      │ 1        │ 1            │ 139        │ 'PROJECTION_SIMPLE -> FETCH -> IXSCAN'          │
+│ 4       │ 'Q05' │ 2.204      │ 0        │ 50              │ 50     │ 50       │ 50           │ 7034       │ 'LIMIT -> PROJECTION_SIMPLE -> FETCH -> IXSCAN' │
+│ 5       │ 'Q06' │ 4.632      │ 8        │ 0               │ 10000  │ 3        │ 3            │ 97         │ 'GROUP -> PROJECTION_COVERED -> IXSCAN'         │
+│ 6       │ 'Q07' │ 1.84       │ 0        │ 50              │ 50     │ 50       │ 50           │ 7401       │ 'LIMIT -> PROJECTION_SIMPLE -> FETCH -> IXSCAN' │
+└─────────┴───────┴────────────┴──────────┴─────────────────┴────────┴──────────┴──────────────┴────────────┴─────────────────────────────────────────────────┘
+
+Informe guardado en: evidencias/benchmark_despues.json
+BENCHMARK COMPLETADO

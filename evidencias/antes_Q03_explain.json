@@ -1,0 +1,165 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "crazy_running_pa3.lab_inscripciones",
+    "parsedQuery": {
+      "event": {
+        "$eq": "desafio-misti"
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "68867859",
+    "planCacheShapeHash": "68867859",
+    "planCacheKey": "1B9A60DD",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0,
+        "id": 1,
+        "event": 1,
+        "firstName": 1,
+        "lastName": 1,
+        "category": 1,
+        "createdAt": 1
+      },
+      "inputStage": {
+        "stage": "SORT",
+        "sortPattern": {
+          "createdAt": -1,
+          "id": -1
+        },
+        "memLimit": 104857600,
+        "limitAmount": 50,
+        "type": "simple",
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "event": {
+              "$eq": "desafio-misti"
+            }
+          },
+          "direction": "forward"
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 50,
+    "executionTimeMillis": 61,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 60000,
+    "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "nReturned": 50,
+      "executionTimeMillisEstimate": 50,
+      "works": 60052,
+      "advanced": 50,
+      "needTime": 60001,
+      "needYield": 0,
+      "saveState": 3,
+      "restoreState": 3,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": 0,
+        "id": 1,
+        "event": 1,
+        "firstName": 1,
+        "lastName": 1,
+        "category": 1,
+        "createdAt": 1
+      },
+      "inputStage": {
+        "stage": "SORT",
+        "nReturned": 50,
+        "executionTimeMillisEstimate": 50,
+        "works": 60052,
+        "advanced": 50,
+        "needTime": 60001,
+        "needYield": 0,
+        "saveState": 3,
+        "restoreState": 3,
+        "isEOF": 1,
+        "sortPattern": {
+          "createdAt": -1,
+          "id": -1
+        },
+        "memLimit": 104857600,
+        "limitAmount": 50,
+        "type": "simple",
+        "totalDataSizeSorted": 22772,
+        "usedDisk": false,
+        "spills": 0,
+        "spilledDataStorageSize": 0,
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "event": {
+              "$eq": "desafio-misti"
+            }
+          },
+          "nReturned": 10000,
+          "executionTimeMillisEstimate": 19,
+          "works": 60001,
+          "advanced": 10000,
+          "needTime": 50000,
+          "needYield": 0,
+          "saveState": 3,
+          "restoreState": 3,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 60000
+        }
+      }
+    }
+  },
+  "queryShapeHash": "B1ACE40C8A03F143506789A5F116915565BE9AB53351473ACF8845C1A0614791",
+  "command": {
+    "find": "lab_inscripciones",
+    "filter": {
+      "event": "desafio-misti"
+    },
+    "projection": {
+      "_id": 0,
+      "id": 1,
+      "event": 1,
+      "firstName": 1,
+      "lastName": 1,
+      "category": 1,
+      "createdAt": 1
+    },
+    "sort": {
+      "createdAt": -1,
+      "id": -1
+    },
+    "limit": 50,
+    "$db": "crazy_running_pa3"
+  },
+  "serverInfo": {
+    "host": "b653977c2d0c",
+    "port": 27017,
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1
+}

@@ -1,0 +1,8 @@
+﻿"consulta","descripcion","antes_ms","despues_ms","reduccion_tiempo_pct","aceleracion","documentos_antes","documentos_despues","reduccion_documentos_pct","claves_antes","claves_despues","json_antes_bytes","json_despues_bytes","reduccion_json_pct","plan_antes","plan_despues","resultados_equivalentes"
+"Q01","Busqueda por huella del DNI","34.56","1.381","96.004","25.025","60000","1","99.998","0","1","152","152","0","PROJECTION_SIMPLE -> COLLSCAN","PROJECTION_SIMPLE -> FETCH -> IXSCAN","true"
+"Q02","Participantes por evento y categoria","65.686","33.219","49.428","1.977","60000","3334","94.443","0","3334","492130","492130","0","SORT -> PROJECTION_SIMPLE -> COLLSCAN","PROJECTION_SIMPLE -> FETCH -> IXSCAN","true"
+"Q03","Ultimas 50 inscripciones de un evento","49.201","1.967","96.002","25.013","60000","50","99.917","0","50","7523","7523","0","PROJECTION_SIMPLE -> SORT -> COLLSCAN","LIMIT -> PROJECTION_SIMPLE -> FETCH -> IXSCAN","true"
+"Q04","Resultado por evento y dorsal","19.035","1.016","94.662","18.735","40000","1","99.997","0","1","139","139","0","PROJECTION_SIMPLE -> COLLSCAN","PROJECTION_SIMPLE -> FETCH -> IXSCAN","true"
+"Q05","Los 50 corredores mas rapidos","30.611","1.28","95.818","23.915","40000","50","99.875","0","50","7034","7034","0","PROJECTION_SIMPLE -> SORT -> COLLSCAN","LIMIT -> PROJECTION_SIMPLE -> FETCH -> IXSCAN","true"
+"Q06","Estadisticas por categoria","19.578","6.269","67.979","3.123","60000","0","100","0","10000","97","97","0","GROUP -> COLLSCAN","GROUP -> PROJECTION_COVERED -> IXSCAN","true"
+"Q07","Primera pagina de participantes","551.256","1.67","99.697","330.093","60000","50","99.917","0","50","15117816","7401","99.951","SORT -> COLLSCAN","LIMIT -> PROJECTION_SIMPLE -> FETCH -> IXSCAN","true"

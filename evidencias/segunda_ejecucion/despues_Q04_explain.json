@@ -1,0 +1,243 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "crazy_running_pa3.lab_resultados",
+    "parsedQuery": {
+      "$and": [
+        {
+          "bib": {
+            "$eq": "12345"
+          }
+        },
+        {
+          "event": {
+            "$eq": "always-run"
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "9A3F32D3",
+    "planCacheShapeHash": "9A3F32D3",
+    "planCacheKey": "E36D0DA7",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": true,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0,
+        "id": 1,
+        "event": 1,
+        "bib": 1,
+        "name": 1,
+        "category": 1,
+        "time": 1,
+        "timeSeconds": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "event": 1,
+            "bib": 1
+          },
+          "indexName": "idx_event_bib",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "event": [],
+            "bib": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "event": [
+              "[\"always-run\", \"always-run\"]"
+            ],
+            "bib": [
+              "[\"12345\", \"12345\"]"
+            ]
+          }
+        }
+      }
+    },
+    "rejectedPlans": [
+      {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "_id": 0,
+          "id": 1,
+          "event": 1,
+          "bib": 1,
+          "name": 1,
+          "category": 1,
+          "time": 1,
+          "timeSeconds": 1
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "keyPattern": {
+              "event": 1,
+              "timeSeconds": 1,
+              "bib": 1
+            },
+            "indexName": "idx_event_time_bib",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "event": [],
+              "timeSeconds": [],
+              "bib": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "event": [
+                "[\"always-run\", \"always-run\"]"
+              ],
+              "timeSeconds": [
+                "[MinKey, MaxKey]"
+              ],
+              "bib": [
+                "[\"12345\", \"12345\"]"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 1,
+    "executionTimeMillis": 0,
+    "totalKeysExamined": 1,
+    "totalDocsExamined": 1,
+    "executionStages": {
+      "isCached": true,
+      "stage": "PROJECTION_SIMPLE",
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 0,
+      "works": 3,
+      "advanced": 1,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": 0,
+        "id": 1,
+        "event": 1,
+        "bib": 1,
+        "name": 1,
+        "category": 1,
+        "time": 1,
+        "timeSeconds": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 3,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "docsExamined": 1,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 0,
+          "works": 2,
+          "advanced": 1,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "keyPattern": {
+            "event": 1,
+            "bib": 1
+          },
+          "indexName": "idx_event_bib",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "event": [],
+            "bib": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "event": [
+              "[\"always-run\", \"always-run\"]"
+            ],
+            "bib": [
+              "[\"12345\", \"12345\"]"
+            ]
+          },
+          "keysExamined": 1,
+          "seeks": 1,
+          "dupsTested": 0,
+          "dupsDropped": 0
+        }
+      }
+    }
+  },
+  "queryShapeHash": "74D50A61CEAD9968B6C8473B499F2960FBC34C1938EDBD4DDBAE96E384C6F1A1",
+  "command": {
+    "find": "lab_resultados",
+    "filter": {
+      "event": "always-run",
+      "bib": "12345"
+    },
+    "projection": {
+      "_id": 0,
+      "id": 1,
+      "event": 1,
+      "bib": 1,
+      "name": 1,
+      "category": 1,
+      "time": 1,
+      "timeSeconds": 1
+    },
+    "$db": "crazy_running_pa3"
+  },
+  "serverInfo": {
+    "host": "b653977c2d0c",
+    "port": 27017,
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1
+}

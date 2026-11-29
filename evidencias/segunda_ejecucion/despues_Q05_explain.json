@@ -1,0 +1,270 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "crazy_running_pa3.lab_resultados",
+    "parsedQuery": {
+      "event": {
+        "$eq": "ilo-corre"
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "792C74D3",
+    "planCacheShapeHash": "792C74D3",
+    "planCacheKey": "1210CFB3",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": true,
+      "stage": "LIMIT",
+      "limitAmount": 50,
+      "inputStage": {
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "_id": 0,
+          "id": 1,
+          "event": 1,
+          "bib": 1,
+          "name": 1,
+          "category": 1,
+          "time": 1,
+          "timeSeconds": 1
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "keyPattern": {
+              "event": 1,
+              "timeSeconds": 1,
+              "bib": 1
+            },
+            "indexName": "idx_event_time_bib",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "event": [],
+              "timeSeconds": [],
+              "bib": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "event": [
+                "[\"ilo-corre\", \"ilo-corre\"]"
+              ],
+              "timeSeconds": [
+                "[MinKey, MaxKey]"
+              ],
+              "bib": [
+                "[MinKey, MaxKey]"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "rejectedPlans": [
+      {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "_id": 0,
+          "id": 1,
+          "event": 1,
+          "bib": 1,
+          "name": 1,
+          "category": 1,
+          "time": 1,
+          "timeSeconds": 1
+        },
+        "inputStage": {
+          "stage": "SORT",
+          "sortPattern": {
+            "timeSeconds": 1,
+            "bib": 1
+          },
+          "memLimit": 104857600,
+          "limitAmount": 50,
+          "type": "simple",
+          "inputStage": {
+            "stage": "FETCH",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "event": 1,
+                "bib": 1
+              },
+              "indexName": "idx_event_bib",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "event": [],
+                "bib": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "event": [
+                  "[\"ilo-corre\", \"ilo-corre\"]"
+                ],
+                "bib": [
+                  "[MinKey, MaxKey]"
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 50,
+    "executionTimeMillis": 0,
+    "totalKeysExamined": 50,
+    "totalDocsExamined": 50,
+    "executionStages": {
+      "isCached": true,
+      "stage": "LIMIT",
+      "nReturned": 50,
+      "executionTimeMillisEstimate": 0,
+      "works": 51,
+      "advanced": 50,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "limitAmount": 50,
+      "inputStage": {
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 50,
+        "executionTimeMillisEstimate": 0,
+        "works": 50,
+        "advanced": 50,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 0,
+        "transformBy": {
+          "_id": 0,
+          "id": 1,
+          "event": 1,
+          "bib": 1,
+          "name": 1,
+          "category": 1,
+          "time": 1,
+          "timeSeconds": 1
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 50,
+          "executionTimeMillisEstimate": 0,
+          "works": 50,
+          "advanced": 50,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 0,
+          "docsExamined": 50,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 50,
+            "executionTimeMillisEstimate": 0,
+            "works": 50,
+            "advanced": 50,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 0,
+            "keyPattern": {
+              "event": 1,
+              "timeSeconds": 1,
+              "bib": 1
+            },
+            "indexName": "idx_event_time_bib",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "event": [],
+              "timeSeconds": [],
+              "bib": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "event": [
+                "[\"ilo-corre\", \"ilo-corre\"]"
+              ],
+              "timeSeconds": [
+                "[MinKey, MaxKey]"
+              ],
+              "bib": [
+                "[MinKey, MaxKey]"
+              ]
+            },
+            "keysExamined": 50,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    }
+  },
+  "queryShapeHash": "7BC37C14FF72C067D68FC1BF0C7F07A5235D90F55EAB4B0BF2902204044D5030",
+  "command": {
+    "find": "lab_resultados",
+    "filter": {
+      "event": "ilo-corre"
+    },
+    "projection": {
+      "_id": 0,
+      "id": 1,
+      "event": 1,
+      "bib": 1,
+      "name": 1,
+      "category": 1,
+      "time": 1,
+      "timeSeconds": 1
+    },
+    "sort": {
+      "timeSeconds": 1,
+      "bib": 1
+    },
+    "limit": 50,
+    "$db": "crazy_running_pa3"
+  },
+  "serverInfo": {
+    "host": "b653977c2d0c",
+    "port": 27017,
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1
+}

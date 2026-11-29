@@ -1,0 +1,158 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "crazy_running_pa3.lab_resultados",
+    "parsedQuery": {
+      "$and": [
+        {
+          "bib": {
+            "$eq": "12345"
+          }
+        },
+        {
+          "event": {
+            "$eq": "always-run"
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "9A3F32D3",
+    "planCacheShapeHash": "9A3F32D3",
+    "planCacheKey": "3A74B92F",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0,
+        "id": 1,
+        "event": 1,
+        "bib": 1,
+        "name": 1,
+        "category": 1,
+        "time": 1,
+        "timeSeconds": 1
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "$and": [
+            {
+              "bib": {
+                "$eq": "12345"
+              }
+            },
+            {
+              "event": {
+                "$eq": "always-run"
+              }
+            }
+          ]
+        },
+        "direction": "forward"
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 1,
+    "executionTimeMillis": 23,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 40000,
+    "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 22,
+      "works": 40001,
+      "advanced": 1,
+      "needTime": 39999,
+      "needYield": 0,
+      "saveState": 1,
+      "restoreState": 1,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": 0,
+        "id": 1,
+        "event": 1,
+        "bib": 1,
+        "name": 1,
+        "category": 1,
+        "time": 1,
+        "timeSeconds": 1
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "$and": [
+            {
+              "bib": {
+                "$eq": "12345"
+              }
+            },
+            {
+              "event": {
+                "$eq": "always-run"
+              }
+            }
+          ]
+        },
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 22,
+        "works": 40001,
+        "advanced": 1,
+        "needTime": 39999,
+        "needYield": 0,
+        "saveState": 1,
+        "restoreState": 1,
+        "isEOF": 1,
+        "direction": "forward",
+        "docsExamined": 40000
+      }
+    }
+  },
+  "queryShapeHash": "74D50A61CEAD9968B6C8473B499F2960FBC34C1938EDBD4DDBAE96E384C6F1A1",
+  "command": {
+    "find": "lab_resultados",
+    "filter": {
+      "event": "always-run",
+      "bib": "12345"
+    },
+    "projection": {
+      "_id": 0,
+      "id": 1,
+      "event": 1,
+      "bib": 1,
+      "name": 1,
+      "category": 1,
+      "time": 1,
+      "timeSeconds": 1
+    },
+    "$db": "crazy_running_pa3"
+  },
+  "serverInfo": {
+    "host": "b653977c2d0c",
+    "port": 27017,
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1
+}

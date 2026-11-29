@@ -1,0 +1,19 @@
+====================================
+CRAZY RUNNING EVENTS - PA3
+PRUEBAS DE PAGINACION
+====================================
+[CORRECTO] Primera pagina
+[CORRECTO] Segunda pagina
+[CORRECTO] Sin omisiones ni duplicados
+[CORRECTO] Filtro por categoria
+[CORRECTO] Filtro por evento
+[CORRECTO] Busqueda sin acentos
+[CORRECTO] Busqueda por codigo
+[CORRECTO] Consulta sin coincidencias
+[CORRECTO] Limite de paginacion validado
+[CORRECTO] Proyeccion de campos
+====================================
+Pruebas correctas: 10
+Pruebas con errores: 0
+PAGINACION VERIFICADA CORRECTAMENTE
+====================================

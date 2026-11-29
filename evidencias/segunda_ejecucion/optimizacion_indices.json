@@ -1,0 +1,453 @@
+{
+  "project": "CRAZY RUNNING EVENTS - PA3",
+  "generatedAt": "2026-11-29T02:38:40.505Z",
+  "database": "crazy_running_pa3",
+  "elapsedMs": 16.189,
+  "experimental": [
+    {
+      "collection": "lab_inscripciones",
+      "index": "idx_fingerprint",
+      "key": {
+        "fingerprint": 1
+      },
+      "elapsedMs": 1.391
+    },
+    {
+      "collection": "lab_inscripciones",
+      "index": "idx_event_category_id",
+      "key": {
+        "event": 1,
+        "category": 1,
+        "id": 1
+      },
+      "elapsedMs": 1.198
+    },
+    {
+      "collection": "lab_inscripciones",
+      "index": "idx_event_created_id",
+      "key": {
+        "event": 1,
+        "createdAt": -1,
+        "id": -1
+      },
+      "elapsedMs": 0.812
+    },
+    {
+      "collection": "lab_inscripciones",
+      "index": "idx_created_id",
+      "key": {
+        "createdAt": -1,
+        "id": -1
+      },
+      "elapsedMs": 0.669
+    },
+    {
+      "collection": "lab_resultados",
+      "index": "idx_event_bib",
+      "key": {
+        "event": 1,
+        "bib": 1
+      },
+      "elapsedMs": 0.831
+    },
+    {
+      "collection": "lab_resultados",
+      "index": "idx_event_time_bib",
+      "key": {
+        "event": 1,
+        "timeSeconds": 1,
+        "bib": 1
+      },
+      "elapsedMs": 0.768
+    }
+  ],
+  "application": [
+    {
+      "collection": "inscripciones",
+      "index": "idx_event_category_created_id",
+      "key": {
+        "event": 1,
+        "category": 1,
+        "createdAt": -1,
+        "id": -1
+      },
+      "elapsedMs": 0.722
+    },
+    {
+      "collection": "inscripciones",
+      "index": "idx_event_created_id",
+      "key": {
+        "event": 1,
+        "createdAt": -1,
+        "id": -1
+      },
+      "elapsedMs": 2.52
+    },
+    {
+      "collection": "inscripciones",
+      "index": "idx_created_id",
+      "key": {
+        "createdAt": -1,
+        "id": -1
+      },
+      "elapsedMs": 0.845
+    },
+    {
+      "collection": "resultados",
+      "index": "idx_event_bib",
+      "key": {
+        "event": 1,
+        "bib": 1
+      },
+      "elapsedMs": 0.849
+    },
+    {
+      "collection": "resultados",
+      "index": "idx_event_time_bib",
+      "key": {
+        "event": 1,
+        "time": 1,
+        "bib": 1
+      },
+      "elapsedMs": 0.704
+    }
+  ],
+  "before": [
+    {
+      "collection": "lab_inscripciones",
+      "documents": 60000,
+      "logicalMiB": 15.047,
+      "storageMiB": 6.207,
+      "indexesMiB": 10.641,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "fingerprint": 1
+          },
+          "name": "idx_fingerprint",
+          "unique": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "event": 1,
+            "category": 1,
+            "id": 1
+          },
+          "name": "idx_event_category_id"
+        },
+        {
+          "v": 2,
+          "key": {
+            "event": 1,
+            "createdAt": -1,
+            "id": -1
+          },
+          "name": "idx_event_created_id"
+        },
+        {
+          "v": 2,
+          "key": {
+            "createdAt": -1,
+            "id": -1
+          },
+          "name": "idx_created_id"
+        }
+      ]
+    },
+    {
+      "collection": "lab_resultados",
+      "documents": 40000,
+      "logicalMiB": 7.1,
+      "storageMiB": 1.797,
+      "indexesMiB": 1.621,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "event": 1,
+            "bib": 1
+          },
+          "name": "idx_event_bib"
+        },
+        {
+          "v": 2,
+          "key": {
+            "event": 1,
+            "timeSeconds": 1,
+            "bib": 1
+          },
+          "name": "idx_event_time_bib"
+        }
+      ]
+    },
+    {
+      "collection": "inscripciones",
+      "documents": 1,
+      "logicalMiB": 0,
+      "storageMiB": 0.035,
+      "indexesMiB": 0.176,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "fingerprint": 1
+          },
+          "name": "uq_inscripcion_fingerprint",
+          "unique": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "event": 1,
+            "category": 1,
+            "createdAt": -1,
+            "id": -1
+          },
+          "name": "idx_event_category_created_id"
+        },
+        {
+          "v": 2,
+          "key": {
+            "event": 1,
+            "createdAt": -1,
+            "id": -1
+          },
+          "name": "idx_event_created_id"
+        },
+        {
+          "v": 2,
+          "key": {
+            "createdAt": -1,
+            "id": -1
+          },
+          "name": "idx_created_id"
+        }
+      ]
+    },
+    {
+      "collection": "resultados",
+      "documents": 8,
+      "logicalMiB": 0.001,
+      "storageMiB": 0.02,
+      "indexesMiB": 0.059,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "event": 1,
+            "bib": 1
+          },
+          "name": "idx_event_bib"
+        },
+        {
+          "v": 2,
+          "key": {
+            "event": 1,
+            "time": 1,
+            "bib": 1
+          },
+          "name": "idx_event_time_bib"
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "collection": "lab_inscripciones",
+      "documents": 60000,
+      "logicalMiB": 15.047,
+      "storageMiB": 6.207,
+      "indexesMiB": 10.641,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "fingerprint": 1
+          },
+          "name": "idx_fingerprint",
+          "unique": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "event": 1,
+            "category": 1,
+            "id": 1
+          },
+          "name": "idx_event_category_id"
+        },
+        {
+          "v": 2,
+          "key": {
+            "event": 1,
+            "createdAt": -1,
+            "id": -1
+          },
+          "name": "idx_event_created_id"
+        },
+        {
+          "v": 2,
+          "key": {
+            "createdAt": -1,
+            "id": -1
+          },
+          "name": "idx_created_id"
+        }
+      ]
+    },
+    {
+      "collection": "lab_resultados",
+      "documents": 40000,
+      "logicalMiB": 7.1,
+      "storageMiB": 1.797,
+      "indexesMiB": 1.621,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "event": 1,
+            "bib": 1
+          },
+          "name": "idx_event_bib"
+        },
+        {
+          "v": 2,
+          "key": {
+            "event": 1,
+            "timeSeconds": 1,
+            "bib": 1
+          },
+          "name": "idx_event_time_bib"
+        }
+      ]
+    },
+    {
+      "collection": "inscripciones",
+      "documents": 1,
+      "logicalMiB": 0,
+      "storageMiB": 0.035,
+      "indexesMiB": 0.176,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "fingerprint": 1
+          },
+          "name": "uq_inscripcion_fingerprint",
+          "unique": true
+        },
+        {
+          "v": 2,
+          "key": {
+            "event": 1,
+            "category": 1,
+            "createdAt": -1,
+            "id": -1
+          },
+          "name": "idx_event_category_created_id"
+        },
+        {
+          "v": 2,
+          "key": {
+            "event": 1,
+            "createdAt": -1,
+            "id": -1
+          },
+          "name": "idx_event_created_id"
+        },
+        {
+          "v": 2,
+          "key": {
+            "createdAt": -1,
+            "id": -1
+          },
+          "name": "idx_created_id"
+        }
+      ]
+    },
+    {
+      "collection": "resultados",
+      "documents": 8,
+      "logicalMiB": 0.001,
+      "storageMiB": 0.02,
+      "indexesMiB": 0.059,
+      "indexes": [
+        {
+          "v": 2,
+          "key": {
+            "_id": 1
+          },
+          "name": "_id_"
+        },
+        {
+          "v": 2,
+          "key": {
+            "event": 1,
+            "bib": 1
+          },
+          "name": "idx_event_bib"
+        },
+        {
+          "v": 2,
+          "key": {
+            "event": 1,
+            "time": 1,
+            "bib": 1
+          },
+          "name": "idx_event_time_bib"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "crazy_running_pa3.lab_inscripciones",
+    "parsedQuery": {},
+    "indexFilterSet": false,
+    "queryHash": "E1B74163",
+    "planCacheShapeHash": "E1B74163",
+    "planCacheKey": "76C6CCFF",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "LIMIT",
+      "limitAmount": 50,
+      "inputStage": {
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "_id": 0,
+          "id": 1,
+          "event": 1,
+          "firstName": 1,
+          "lastName": 1,
+          "category": 1,
+          "createdAt": 1
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "keyPattern": {
+              "createdAt": -1,
+              "id": -1
+            },
+            "indexName": "idx_created_id",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "createdAt": [],
+              "id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "createdAt": [
+                "[MaxKey, MinKey]"
+              ],
+              "id": [
+                "[MaxKey, MinKey]"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 50,
+    "executionTimeMillis": 0,
+    "totalKeysExamined": 50,
+    "totalDocsExamined": 50,
+    "executionStages": {
+      "isCached": false,
+      "stage": "LIMIT",
+      "nReturned": 50,
+      "executionTimeMillisEstimate": 0,
+      "works": 51,
+      "advanced": 50,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "limitAmount": 50,
+      "inputStage": {
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 50,
+        "executionTimeMillisEstimate": 0,
+        "works": 50,
+        "advanced": 50,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 0,
+        "transformBy": {
+          "_id": 0,
+          "id": 1,
+          "event": 1,
+          "firstName": 1,
+          "lastName": 1,
+          "category": 1,
+          "createdAt": 1
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 50,
+          "executionTimeMillisEstimate": 0,
+          "works": 50,
+          "advanced": 50,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 0,
+          "docsExamined": 50,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 50,
+            "executionTimeMillisEstimate": 0,
+            "works": 50,
+            "advanced": 50,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 0,
+            "keyPattern": {
+              "createdAt": -1,
+              "id": -1
+            },
+            "indexName": "idx_created_id",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "createdAt": [],
+              "id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "createdAt": [
+                "[MaxKey, MinKey]"
+              ],
+              "id": [
+                "[MaxKey, MinKey]"
+              ]
+            },
+            "keysExamined": 50,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    }
+  },
+  "queryShapeHash": "9C1DE4C0AA4D736467D56200204D525B463604CEF67CC265D786509116201110",
+  "command": {
+    "find": "lab_inscripciones",
+    "filter": {},
+    "projection": {
+      "_id": 0,
+      "id": 1,
+      "event": 1,
+      "firstName": 1,
+      "lastName": 1,
+      "category": 1,
+      "createdAt": 1
+    },
+    "sort": {
+      "createdAt": -1,
+      "id": -1
+    },
+    "limit": 50,
+    "$db": "crazy_running_pa3"
+  },
+  "serverInfo": {
+    "host": "b653977c2d0c",
+    "port": 27017,
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1
+}

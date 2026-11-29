@@ -1,0 +1,127 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "crazy_running_pa3.lab_inscripciones",
+    "parsedQuery": {
+      "fingerprint": {
+        "$eq": "51085b1d440954b2a1afcea5070a0e127808df908c59b2fe231fbf4823849bb2"
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "09DCB361",
+    "planCacheShapeHash": "09DCB361",
+    "planCacheKey": "43FC9FD5",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0,
+        "id": 1,
+        "event": 1,
+        "firstName": 1,
+        "lastName": 1,
+        "category": 1,
+        "createdAt": 1
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "fingerprint": {
+            "$eq": "51085b1d440954b2a1afcea5070a0e127808df908c59b2fe231fbf4823849bb2"
+          }
+        },
+        "direction": "forward"
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 1,
+    "executionTimeMillis": 26,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 60000,
+    "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 18,
+      "works": 60001,
+      "advanced": 1,
+      "needTime": 59999,
+      "needYield": 0,
+      "saveState": 1,
+      "restoreState": 1,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": 0,
+        "id": 1,
+        "event": 1,
+        "firstName": 1,
+        "lastName": 1,
+        "category": 1,
+        "createdAt": 1
+      },
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "filter": {
+          "fingerprint": {
+            "$eq": "51085b1d440954b2a1afcea5070a0e127808df908c59b2fe231fbf4823849bb2"
+          }
+        },
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 18,
+        "works": 60001,
+        "advanced": 1,
+        "needTime": 59999,
+        "needYield": 0,
+        "saveState": 1,
+        "restoreState": 1,
+        "isEOF": 1,
+        "direction": "forward",
+        "docsExamined": 60000
+      }
+    }
+  },
+  "queryShapeHash": "15D6B5D24FF80971807FCD0D302284DDD59E1164E66920CEFAA7989C31FB7BD2",
+  "command": {
+    "find": "lab_inscripciones",
+    "filter": {
+      "fingerprint": "51085b1d440954b2a1afcea5070a0e127808df908c59b2fe231fbf4823849bb2"
+    },
+    "projection": {
+      "_id": 0,
+      "id": 1,
+      "event": 1,
+      "firstName": 1,
+      "lastName": 1,
+      "category": 1,
+      "createdAt": 1
+    },
+    "$db": "crazy_running_pa3"
+  },
+  "serverInfo": {
+    "host": "b653977c2d0c",
+    "port": 27017,
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1
+}

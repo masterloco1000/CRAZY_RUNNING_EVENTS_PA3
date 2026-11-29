@@ -1,0 +1,38 @@
+crazy_running_pa3> 
+crazy_running_pa3> 
+crazy_running_pa3> 
+crazy_running_pa3> 
+crazy_running_pa3> ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ====================================
+MONGODB PROFILER - PA3
+FASE: DESPUES
+====================================
+OPERACIONES REGISTRADAS:
+{
+  op: 'query',
+  ns: 'crazy_running_pa3.lab_resultados',
+  keysExamined: 50,
+  docsExamined: 50,
+  nreturned: 50,
+  millis: 0,
+  planSummary: 'IXSCAN { event: 1, timeSeconds: 1, bib: 1 }',
+  ts: ISODate('2026-11-29T02:23:32.963Z')
+}
+{
+  op: 'query',
+  ns: 'crazy_running_pa3.lab_inscripciones',
+  keysExamined: 50,
+  docsExamined: 50,
+  nreturned: 50,
+  millis: 1,
+  planSummary: 'IXSCAN { event: 1, category: 1, id: 1 }',
+  ts: ISODate('2026-11-29T02:23:32.951Z')
+}
+CONFIGURACION DEL PROFILER RESTAURADA:
+{
+  was: 0,
+  slowms: 100,
+  sampleRate: 1,
+  ok: 1
+}
+
+crazy_running_pa3> 

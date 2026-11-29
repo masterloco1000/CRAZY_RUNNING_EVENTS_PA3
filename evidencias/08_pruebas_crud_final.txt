@@ -1,0 +1,24 @@
+======================================
+CRAZY RUNNING EVENTS - PA3
+PRUEBAS AUTOMATIZADAS CRUD
+======================================
+[CORRECTO] 01. Consultar eventos
+[CORRECTO] 02. Consultar resultados deportivos
+[CORRECTO] 03. Crear participante
+[CORRECTO] 04. Rechazar participante duplicado
+[CORRECTO] 05. Consultar participante individual
+[CORRECTO] 06. Consultar listado de participantes
+[CORRECTO] 07. Actualizar participante
+[CORRECTO] 08. Verificar actualizacion persistente
+[CORRECTO] 09. Rechazar categoria incorrecta
+[CORRECTO] 10. Eliminar participante
+[CORRECTO] 11. Verificar eliminacion del participante
+[CORRECTO] 12. Rechazar DNI incorrecto
+[CORRECTO] 13. Rechazar inscripcion en evento finalizado
+======================================
+RESULTADOS DE LAS PRUEBAS
+Pruebas correctas: 13
+Pruebas con errores: 0
+Total de pruebas ejecutadas: 13
+======================================
+CRUD VERIFICADO CORRECTAMENTE

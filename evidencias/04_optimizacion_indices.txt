@@ -1,0 +1,45 @@
+========================================
+CRAZY RUNNING EVENTS - PA3
+OPTIMIZACION DE MONGODB
+========================================
+
+INDICES EXPERIMENTALES
+
+Coleccion: lab_inscripciones
+Indice: idx_fingerprint | Tiempo: 224.431 ms
+Indice: idx_event_category_id | Tiempo: 170.298 ms
+Indice: idx_event_created_id | Tiempo: 212.83 ms
+Indice: idx_created_id | Tiempo: 209.969 ms
+
+Coleccion: lab_resultados
+Indice: idx_event_bib | Tiempo: 110.515 ms
+Indice: idx_event_time_bib | Tiempo: 152.74 ms
+
+INDICES DE LA APLICACION
+
+Coleccion: inscripciones
+Indice: idx_event_category_created_id | Tiempo: 55.726 ms
+Indice: idx_event_created_id | Tiempo: 24.477 ms
+Indice: idx_created_id | Tiempo: 18.791 ms
+
+Coleccion: resultados
+Indice: idx_event_bib | Tiempo: 21.984 ms
+Indice: idx_event_time_bib | Tiempo: 19.229 ms
+
+========================================
+COMPARACION DE ALMACENAMIENTO
+========================================
+┌─────────┬─────────────────────┬────────────┬───────────────┬─────────────────┬───────────┬─────────────┬─────────────────┐
+│ (index) │ Coleccion           │ Documentos │ Indices_antes │ Indices_despues │ MiB_antes │ MiB_despues │ MiB_adicionales │
+├─────────┼─────────────────────┼────────────┼───────────────┼─────────────────┼───────────┼─────────────┼─────────────────┤
+│ 0       │ 'lab_inscripciones' │ 60000      │ 1             │ 5               │ 0.738     │ 10.641      │ 9.903           │
+│ 1       │ 'lab_resultados'    │ 40000      │ 1             │ 3               │ 0.496     │ 1.621       │ 1.125           │
+│ 2       │ 'inscripciones'     │ 1          │ 2             │ 5               │ 0.07      │ 0.129       │ 0.059           │
+│ 3       │ 'resultados'        │ 8          │ 1             │ 3               │ 0.02      │ 0.059       │ 0.039           │
+└─────────┴─────────────────────┴────────────┴───────────────┴─────────────────┴───────────┴─────────────┴─────────────────┘
+
+Indices experimentales: 6
+Indices de aplicacion: 5
+Tiempo total (ms): 1224.36
+Documentos conservados correctamente.
+OPTIMIZACION COMPLETADA

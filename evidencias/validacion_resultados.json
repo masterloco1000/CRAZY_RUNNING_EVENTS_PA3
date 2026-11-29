@@ -1,0 +1,51 @@
+[
+  {
+    "Consulta": "Q01",
+    "Filas_antes": 1,
+    "Filas_despues": 1,
+    "SHA256_igual": true,
+    "Resultado": "CORRECTO"
+  },
+  {
+    "Consulta": "Q02",
+    "Filas_antes": 3334,
+    "Filas_despues": 3334,
+    "SHA256_igual": true,
+    "Resultado": "CORRECTO"
+  },
+  {
+    "Consulta": "Q03",
+    "Filas_antes": 50,
+    "Filas_despues": 50,
+    "SHA256_igual": true,
+    "Resultado": "CORRECTO"
+  },
+  {
+    "Consulta": "Q04",
+    "Filas_antes": 1,
+    "Filas_despues": 1,
+    "SHA256_igual": true,
+    "Resultado": "CORRECTO"
+  },
+  {
+    "Consulta": "Q05",
+    "Filas_antes": 50,
+    "Filas_despues": 50,
+    "SHA256_igual": true,
+    "Resultado": "CORRECTO"
+  },
+  {
+    "Consulta": "Q06",
+    "Filas_antes": 3,
+    "Filas_despues": 3,
+    "SHA256_igual": true,
+    "Resultado": "CORRECTO"
+  },
+  {
+    "Consulta": "Q07",
+    "Filas_antes": 50,
+    "Filas_despues": 50,
+    "SHA256_igual": true,
+    "Resultado": "CORRECTO"
+  }
+]

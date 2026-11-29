@@ -1,0 +1,104 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "crazy_running_pa3.lab_inscripciones",
+    "parsedQuery": {},
+    "indexFilterSet": false,
+    "queryHash": "787FA696",
+    "planCacheShapeHash": "787FA696",
+    "planCacheKey": "3AAAE806",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "SORT",
+      "sortPattern": {
+        "createdAt": -1,
+        "id": -1
+      },
+      "memLimit": 104857600,
+      "type": "simple",
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "direction": "forward"
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 60000,
+    "executionTimeMillis": 112,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 60000,
+    "executionStages": {
+      "isCached": false,
+      "stage": "SORT",
+      "nReturned": 60000,
+      "executionTimeMillisEstimate": 112,
+      "works": 120002,
+      "advanced": 60000,
+      "needTime": 60001,
+      "needYield": 0,
+      "saveState": 5,
+      "restoreState": 5,
+      "isEOF": 1,
+      "sortPattern": {
+        "createdAt": -1,
+        "id": -1
+      },
+      "memLimit": 104857600,
+      "type": "simple",
+      "totalDataSizeSorted": 27177815,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledDataStorageSize": 0,
+      "inputStage": {
+        "stage": "COLLSCAN",
+        "nReturned": 60000,
+        "executionTimeMillisEstimate": 40,
+        "works": 60001,
+        "advanced": 60000,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 5,
+        "restoreState": 5,
+        "isEOF": 1,
+        "direction": "forward",
+        "docsExamined": 60000
+      }
+    }
+  },
+  "queryShapeHash": "C10A4984F6FD642CD5EB1904CDF6D28E3DAA752334B69D4AC236249A344CD66D",
+  "command": {
+    "find": "lab_inscripciones",
+    "filter": {},
+    "sort": {
+      "createdAt": -1,
+      "id": -1
+    },
+    "$db": "crazy_running_pa3"
+  },
+  "serverInfo": {
+    "host": "b653977c2d0c",
+    "port": 27017,
+    "version": "8.0.38",
+    "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1
+}

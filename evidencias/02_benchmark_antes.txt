@@ -1,0 +1,96 @@
+====================================
+CRAZY RUNNING EVENTS - PA3
+BENCHMARK MONGODB
+FASE: ANTES
+====================================
+Base de datos: crazy_running_pa3
+Documentos experimentales: 100000
+Repeticiones por consulta: 5
+
+Q01 Busqueda por huella del DNI
+Plan: PROJECTION_SIMPLE -> COLLSCAN
+Mediana (ms): 34.56
+Motor (ms): 26
+Documentos examinados: 60000
+Claves examinadas: 0
+Filas obtenidas: 1
+Filas utiles: 1
+Tamano JSON (bytes): 152
+
+Q02 Participantes por evento y categoria
+Plan: SORT -> PROJECTION_SIMPLE -> COLLSCAN
+Mediana (ms): 65.686
+Motor (ms): 41
+Documentos examinados: 60000
+Claves examinadas: 0
+Filas obtenidas: 3334
+Filas utiles: 3334
+Tamano JSON (bytes): 492130
+
+Q03 Ultimas 50 inscripciones de un evento
+Plan: PROJECTION_SIMPLE -> SORT -> COLLSCAN
+Mediana (ms): 49.201
+Motor (ms): 61
+Documentos examinados: 60000
+Claves examinadas: 0
+Filas obtenidas: 50
+Filas utiles: 50
+Tamano JSON (bytes): 7523
+
+Q04 Resultado por evento y dorsal
+Plan: PROJECTION_SIMPLE -> COLLSCAN
+Mediana (ms): 19.035
+Motor (ms): 23
+Documentos examinados: 40000
+Claves examinadas: 0
+Filas obtenidas: 1
+Filas utiles: 1
+Tamano JSON (bytes): 139
+
+Q05 Los 50 corredores mas rapidos
+Plan: PROJECTION_SIMPLE -> SORT -> COLLSCAN
+Mediana (ms): 30.611
+Motor (ms): 25
+Documentos examinados: 40000
+Claves examinadas: 0
+Filas obtenidas: 50
+Filas utiles: 50
+Tamano JSON (bytes): 7034
+
+Q06 Estadisticas por categoria
+Plan: GROUP -> COLLSCAN
+Mediana (ms): 19.578
+Motor (ms): 27
+Documentos examinados: 60000
+Claves examinadas: 0
+Filas obtenidas: 3
+Filas utiles: 3
+Tamano JSON (bytes): 97
+
+Q07 Primera pagina de participantes
+Plan: SORT -> COLLSCAN
+Mediana (ms): 551.256
+Motor (ms): 112
+Documentos examinados: 60000
+Claves examinadas: 0
+Filas obtenidas: 60000
+Filas utiles: 50
+Tamano JSON (bytes): 15117816
+
+====================================
+RESUMEN DE RENDIMIENTO
+====================================
+┌─────────┬───────┬────────────┬──────────┬─────────────────┬────────┬──────────┬──────────────┬────────────┬─────────────────────────────────────────┐
+│ (index) │ ID    │ Mediana_ms │ Motor_ms │ Docs_examinados │ Claves │ Filas_BD │ Filas_utiles │ JSON_bytes │ Plan                                    │
+├─────────┼───────┼────────────┼──────────┼─────────────────┼────────┼──────────┼──────────────┼────────────┼─────────────────────────────────────────┤
+│ 0       │ 'Q01' │ 34.56      │ 26       │ 60000           │ 0      │ 1        │ 1            │ 152        │ 'PROJECTION_SIMPLE -> COLLSCAN'         │
+│ 1       │ 'Q02' │ 65.686     │ 41       │ 60000           │ 0      │ 3334     │ 3334         │ 492130     │ 'SORT -> PROJECTION_SIMPLE -> COLLSCAN' │
+│ 2       │ 'Q03' │ 49.201     │ 61       │ 60000           │ 0      │ 50       │ 50           │ 7523       │ 'PROJECTION_SIMPLE -> SORT -> COLLSCAN' │
+│ 3       │ 'Q04' │ 19.035     │ 23       │ 40000           │ 0      │ 1        │ 1            │ 139        │ 'PROJECTION_SIMPLE -> COLLSCAN'         │
+│ 4       │ 'Q05' │ 30.611     │ 25       │ 40000           │ 0      │ 50       │ 50           │ 7034       │ 'PROJECTION_SIMPLE -> SORT -> COLLSCAN' │
+│ 5       │ 'Q06' │ 19.578     │ 27       │ 60000           │ 0      │ 3        │ 3            │ 97         │ 'GROUP -> COLLSCAN'                     │
+│ 6       │ 'Q07' │ 551.256    │ 112      │ 60000           │ 0      │ 60000    │ 50           │ 15117816   │ 'SORT -> COLLSCAN'                      │
+└─────────┴───────┴────────────┴──────────┴─────────────────┴────────┴──────────┴──────────────┴────────────┴─────────────────────────────────────────┘
+
+Informe guardado en: evidencias/benchmark_antes.json
+BENCHMARK COMPLETADO
